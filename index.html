@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Learning Hub | Speak English. Open Doors.</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS VARIABLES & THEMES --- */
+        :root {
+            --primary: #FF7900; /* Safety Orange */
+            --secondary: #00F2FF; /* Glowing Cyan */
+            --bg-light: #FFFFF0; /* Ivory */
+            --text-dark: #2D3436;
+            --text-light: #F0F0F0;
+            --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            
+            /* Course Specific Palette */
+            --course-primary: #808080;
+            --course-secondary: #404959;
+            --course-bg: #828282;
+        }
+
+        .dark-mode {
+            --bg-light: #0F1724;
+            --text-dark: #FFFFF0;
+            --shadow-soft: 0 10px 40px rgba(0, 0, 0, 0.5);
+            --glass-bg: rgba(25, 35, 55, 0.7);
+        }
+
+        /* --- RESET & BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            transition: background-color 0.5s ease;
+            overflow-x: hidden;
+        }
+        h1, h2, .logo-text { font-family: 'Lora', serif; }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+
+        /* --- PRELOADER --- */
+        #preloader {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-light);
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            z-index: 9999;
+        }
+        .book-anim {
+            width: 100px; height: 80px;
+            border: 4px solid var(--primary);
+            position: relative;
+            animation: book-bounce 1s infinite alternate;
+        }
+        .book-anim::after {
+            content: ''; position: absolute;
+            width: 50%; height: 100%;
+            background: var(--primary);
+            right: 0; animation: page-flip 1s infinite;
+            transform-origin: left;
+        }
+        @keyframes book-bounce { from { transform: translateY(0); } to { transform: translateY(-20px); } }
+        @keyframes page-flip { 0% { transform: rotateY(0deg); } 100% { transform: rotateY(-180deg); } }
+        .progress-bar-container {
+            width: 200px; height: 4px; background: #ddd;
+            margin-top: 20px; border-radius: 2px; overflow: hidden;
+        }
+        .progress-fill {
+            width: 0%; height: 100%; background: var(--secondary);
+            animation: fill-progress 2s forwards;
+        }
+        @keyframes fill-progress { to { width: 100%; } }
+
+        /* --- HEADER & NAV --- */
+        header {
+            position: sticky; top: 0; z-index: 1000;
+            background: var(--bg-light);
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+        }
+        .top-contact {
+            background: var(--primary);
+            color: white; text-align: center;
+            padding: 5px 0; font-size: 0.9rem;
+            font-weight: 600;
+        }
+        nav {
+            display: flex; justify-content: space-between;
+            align-items: center; padding: 15px 8%;
+            max-width: 1400px; margin: 0 auto;
+        }
+        .logo-text { font-size: 1.6rem; font-weight: bold; color: var(--primary); }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a {
+            font-weight: 600; position: relative;
+            padding: 5px 0; font-size: 1.05rem;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: 0; left: 0;
+            width: 0; height: 2px; background: var(--secondary);
+            transition: var(--transition);
+        }
+        .nav-links a.active::after, .nav-links a:hover::after { width: 100%; }
+        .nav-links a.active { color: var(--primary); }
+        
+        .controls { display: flex; align-items: center; gap: 20px; }
+        .theme-toggle { cursor: pointer; font-size: 1.4rem; color: var(--primary); }
+
+        /* --- HERO SECTION --- */
+        #home {
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            text-align: center; color: white; padding: 0 10%;
+        }
+        .hero-title {
+            font-size: 4.5rem; margin-bottom: 20px;
+            opacity: 0; transform: translateY(30px);
+            animation: fadeInUp 1s forwards 2.5s;
+        }
+        .hero-sub {
+            font-size: 1.2rem; max-width: 800px;
+            opacity: 0; animation: fadeInUp 1s forwards 2.8s;
+            margin-bottom: 30px; line-height: 1.6;
+        }
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+
+        /* --- QUIZ SECTION --- */
+        .quiz-container {
+            max-width: 800px; margin: -50px auto 50px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            padding: 40px; border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-soft);
+        }
+        .quiz-question { font-size: 1.3rem; margin-bottom: 20px; font-weight: 600; }
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .option-btn {
+            padding: 15px; border: 1px solid var(--primary);
+            border-radius: 10px; cursor: pointer; background: transparent;
+            color: inherit; font-weight: 600; transition: var(--transition);
+        }
+        .option-btn:hover { background: var(--primary); color: white; }
+        .quiz-progress { margin-bottom: 10px; font-size: 0.9rem; color: var(--secondary); }
+
+        /* --- COURSES SECTION --- */
+        #courses { padding: 80px 8%; background: var(--course-bg); color: white; }
+        .section-title { 
+            text-align: center; font-size: 3rem; margin-bottom: 50px; 
+            color: var(--bg-light);
+        }
+        .course-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .course-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(12px);
+            padding: 40px; border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: var(--transition);
+            cursor: pointer; position: relative;
+            opacity: 0; transform: translateY(20px);
+        }
+        .course-card.visible { opacity: 1; transform: translateY(0); }
+        .course-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255,255,255,0.15);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        .course-card h3 { font-size: 2rem; margin-bottom: 15px; color: var(--secondary); }
+        .enroll-btn {
+            margin-top: 20px; padding: 12px 25px;
+            background: var(--primary); border: none;
+            border-radius: 30px; color: white; font-weight: bold;
+            cursor: pointer; animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 121, 0, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 121, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 121, 0, 0); }
+        }
+
+        /* --- COMMUNITY SECTION --- */
+        #community { padding: 80px 8%; }
+        .resource-form {
+            max-width: 700px; margin: 0 auto 50px;
+            background: var(--glass-bg); padding: 30px;
+            border-radius: 15px; border: 1px solid var(--glass-border);
+        }
+        .input-group { margin-bottom: 15px; }
+        .input-group input, .input-group textarea {
+            width: 100%; padding: 12px; border-radius: 8px;
+            border: 1px solid #ddd; background: rgba(255,255,255,0.8);
+            font-family: inherit;
+        }
+        .submit-btn {
+            background: var(--secondary); color: #000;
+            border: none; padding: 12px 30px; border-radius: 8px;
+            font-weight: bold; cursor: pointer; width: 100%;
+        }
+        .resource-list { display: grid; gap: 20px; }
+        .resource-item {
+            background: var(--glass-bg); padding: 20px;
+            border-radius: 12px; border-left: 5px solid var(--primary);
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        /* --- CONTACT PAGE --- */
+        #contact { padding: 80px 8%; display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+        .contact-info h2 { font-size: 2.5rem; margin-bottom: 20px; }
+        .contact-form { display: flex; flex-direction: column; gap: 15px; }
+
+        /* --- MODAL --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); backdrop-filter: blur(5px);
+            display: none; justify-content: center; align-items: center;
+            z-index: 2000;
+        }
+        .modal-content {
+            background: var(--bg-light); width: 90%; max-width: 700px;
+            padding: 40px; border-radius: 20px; position: relative;
+            max-height: 80vh; overflow-y: auto;
+            transform: scale(0.7); opacity: 0; transition: var(--transition);
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-overlay.active .modal-content { transform: scale(1); opacity: 1; }
+        .close-modal { position: absolute; top: 20px; right: 20px; font-size: 1.5rem; cursor: pointer; }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #0F1724; color: white; padding: 60px 8% 20px;
+            margin-top: 50px;
+        }
+        .footer-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px; border-bottom: 1px solid #333; padding-bottom: 40px;
+        }
+        .footer-logo h2 { font-family: 'Lora', serif; color: var(--primary); margin-bottom: 5px; }
+        .footer-links { margin-top: 5px; display: flex; flex-direction: column; gap: 10px; }
+        .footer-links a:hover { color: var(--secondary); }
+        .copyright { text-align: center; margin-top: 20px; font-size: 0.9rem; opacity: 0.7; }
+
+        /* --- STORIES & PODCASTS STYLING --- */
+        .story-item, .podcast-item {
+            margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid #eee;
+        }
+        .story-item h4 { color: var(--primary); margin-bottom: 5px; }
+        .arabic-text { font-family: 'Arial', sans-serif; direction: rtl; color: #666; margin-top: 10px; font-style: italic; }
+
+        /* MOBILE RESPONSIVENESS */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            nav { padding: 15px 5%; }
+            .nav-links { display: none; } /* Simplified for demo */
+            #contact { grid-template-columns: 1fr; }
+            .options-grid { grid-template-columns: 1fr; }
+        }
+
+        /* UTILS */
+        .hidden { display: none; }
+        .visible-section { display: block !important; animation: fadeIn 0.8s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <!-- PRELOADER -->
+    <div id="preloader">
+        <div class="book-anim"></div>
+        <div class="progress-bar-container">
+            <div class="progress-fill"></div>
+        </div>
+        <p style="margin-top: 15px; font-weight: 600; font-family: 'Lora';">Opening your future...</p>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="top-contact">
+            <i class="fas fa-envelope"></i> Englishlearning.Hub@gmail.com
+        </div>
+        <nav>
+            <div class="logo">
+                <span class="logo-text">ENGLISH LEARNING HUB</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="nav-item active" data-target="home">Home</a></li>
+                <li><a href="#" class="nav-item" data-target="courses">Courses</a></li>
+                <li><a href="#" class="nav-item" data-target="community">Community</a></li>
+                <li><a href="#" class="nav-item" data-target="contact">Contact</a></li>
+            </ul>
+            <div class="controls">
+                <div class="theme-toggle" id="themeBtn">
+                    <i class="fas fa-moon"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HOME SECTION -->
+    <main id="home-section" class="page-section visible-section">
+        <section id="home">
+            <h1 class="hero-title">ENGLISH LEARNING</h1>
+            <p class="hero-sub">English Learning Hub offers interactive courses, practical skills training, and expert support to help you master English with confidence and ease.</p>
+            <a href="#quiz-anchor" class="enroll-btn" style="text-decoration:none">Test Your Level</a>
+        </section>
+
+        <div id="quiz-anchor" style="padding-top: 50px;"></div>
+        <div class="quiz-container">
+            <h2 style="margin-bottom: 20px; text-align:center">Smart Level Exam</h2>
+            <div id="quiz-box">
+                <div class="quiz-progress">Question <span id="q-num">1</span>/30</div>
+                <div class="quiz-question" id="q-text">Loading question...</div>
+                <div class="options-grid" id="q-options">
+                    <!-- Options injected here -->
+                </div>
+            </div>
+            <div id="quiz-result" class="hidden" style="text-align:center">
+                <h3>Exam Complete!</h3>
+                <p id="score-text" style="font-size: 1.5rem; margin: 20px 0; color: var(--primary);"></p>
+                <button class="enroll-btn" onclick="location.reload()">Retake Exam</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- COURSES SECTION -->
+    <main id="courses-section" class="page-section hidden">
+        <section id="courses">
+            <h2 class="section-title">Explore Our Courses</h2>
+            <div class="course-grid">
+                <!-- Beginner Card -->
+                <div class="course-card" onclick="openCourseModal('beginner')">
+                    <h3>A1/A2</h3>
+                    <p>Beginner Level: Build a solid foundation in basic grammar and everyday conversation.</p>
+                    <button class="enroll-btn">View Resources</button>
+                </div>
+                <!-- Intermediate Card -->
+                <div class="course-card" onclick="openCourseModal('intermediate')">
+                    <h3>B1/B2</h3>
+                    <p>Intermediate Level: Enhance your fluency, vocabulary, and complex sentence structures.</p>
+                    <button class="enroll-btn">View Resources</button>
+                </div>
+                <!-- Advanced Card -->
+                <div class="course-card" onclick="openCourseModal('advanced')">
+                    <h3>C1/C2</h3>
+                    <p>Advanced Level: Master the nuances of the English language for professional and academic success.</p>
+                    <button class="enroll-btn">View Resources</button>
+                </div>
+                <!-- Stories Card -->
+                <div class="course-card" onclick="openCourseModal('stories')">
+                    <h3>English Stories</h3>
+                    <p>Ranked stories for all levels to help you advance your reading and vocabulary.</p>
+                    <button class="enroll-btn">Read Stories</button>
+                </div>
+                <!-- Podcast Card -->
+                <div class="course-card" onclick="openCourseModal('podcasts')">
+                    <h3>Podcasts Hub</h3>
+                    <p>Handpicked audio content to master your listening skills from everyday to academic.</p>
+                    <button class="enroll-btn">Listen Now</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- COMMUNITY SECTION -->
+    <main id="community-section" class="page-section hidden">
+        <section id="community">
+            <h2 class="section-title" style="color:var(--text-dark)">Community Resources</h2>
+            <div class="resource-form">
+                <p style="margin-bottom: 20px; font-weight: 600; text-align: center;">
+                    If you know any other learning resources, please share them here so everyone can benefit.
+                </p>
+                <div class="input-group">
+                    <input type="text" id="res-title" placeholder="Resource Title (e.g. Duolingo)">
+                </div>
+                <div class="input-group">
+                    <input type="url" id="res-link" placeholder="URL (https://...)">
+                </div>
+                <div class="input-group">
+                    <textarea id="res-desc" rows="3" placeholder="Short description..."></textarea>
+                </div>
+                <button class="submit-btn" onclick="addResource()">Share Resource</button>
+            </div>
+
+            <div class="resource-list" id="resourceList">
+                <!-- Resources will be loaded here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- CONTACT SECTION -->
+    <main id="contact-section" class="page-section hidden">
+        <section id="contact">
+            <div class="contact-info">
+                <h2>Get in Touch</h2>
+                <p>Have questions? We are here to help you on your journey to fluency.</p>
+                <div style="margin-top: 30px;">
+                    <p><i class="fas fa-phone color-primary"></i> +212 533445566</p>
+                    <p><i class="fas fa-envelope color-primary"></i> learn@englishhub.ma</p>
+                    <p><i class="fas fa-map-marker-alt color-primary"></i> Mohammédia, Morocco</p>
+                </div>
+            </div>
+            <form class="contact-form" onsubmit="handleContact(event)">
+                <input type="text" placeholder="Your Name" required style="padding:12px; border:1px solid #ddd; border-radius:8px;">
+                <input type="email" placeholder="Your Email" required style="padding:12px; border:1px solid #ddd; border-radius:8px;">
+                <textarea rows="5" placeholder="Your Message" required style="padding:12px; border:1px solid #ddd; border-radius:8px;"></textarea>
+                <button type="submit" class="enroll-btn" style="width: 100%;">Send Message</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-logo">
+                <h2>English Learning Hub</h2>
+                <p>Your friendly path to English fluency.</p>
+                <!-- Quick Links exactly 5mm (approx 18px) under site name -->
+                <div class="footer-links">
+                    <a href="#" onclick="switchPage('home')">Home</a>
+                    <a href="#" onclick="switchPage('courses')">Courses</a>
+                    <a href="#" onclick="switchPage('community')">Community</a>
+                    <a href="#" onclick="switchPage('contact')">Contact</a>
+                </div>
+            </div>
+            <div>
+                <h4>Contact Info</h4>
+                <p>Email: learn@englishhub.ma</p>
+                <p>Phone: +212 533445566</p>
+                <p>Address: Mohammédia, Morocco</p>
+            </div>
+            <div>
+                <h4>Follow Us</h4>
+                <div style="display: flex; gap: 15px; margin-top: 10px; font-size: 1.5rem;">
+                    <i class="fab fa-facebook"></i>
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-youtube"></i>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 English Learning Hub. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- MODAL POPUP -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div id="modalBody">
+                <!-- Dynamic Content -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* --- PRELOADER --- */
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('preloader');
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 500);
+            }, 2000);
+        });
+
+        /* --- THEME TOGGLE --- */
+        const themeBtn = document.getElementById('themeBtn');
+        themeBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const icon = themeBtn.querySelector('i');
+            if(document.body.classList.contains('dark-mode')) {
+                icon.className = 'fas fa-sun';
+            } else {
+                icon.className = 'fas fa-moon';
+            }
+        });
+
+        /* --- SPA NAVIGATION --- */
+        const navLinks = document.querySelectorAll('.nav-item');
+        const sections = document.querySelectorAll('.page-section');
+
+        function switchPage(targetId) {
+            sections.forEach(sec => sec.classList.add('hidden'));
+            sections.forEach(sec => sec.classList.remove('visible-section'));
+            
+            const target = document.getElementById(targetId + '-section');
+            if(target) {
+                target.classList.remove('hidden');
+                target.classList.add('visible-section');
+            }
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('data-target') === targetId) link.classList.add('active');
+            });
+            window.scrollTo(0,0);
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                switchPage(link.getAttribute('data-target'));
+            });
+        });
+
+        /* --- QUIZ LOGIC --- */
+        const englishQuizQuestions = [
+            {q: "She _______ to the library every Monday.", options: ["go", "goes", "going", "gone"], answer: 1},
+            {q: "He _______ coffee.", options: ["don't like", "doesn't likes", "doesn't like", "not like"], answer: 2},
+            {q: "If I _______ more time, I would travel.", options: ["have", "had", "will have", "would have"], answer: 1},
+            {q: "I am interested _______ learning.", options: ["on", "in", "at", "of"], answer: 1},
+            {q: "Synonym for 'essential'?", options: ["Optional", "Crucial", "Minor", "Trivial"], answer: 1},
+            {q: "The report _______ by the manager yesterday.", options: ["was written", "is written", "wrote", "has written"], answer: 0},
+            {q: "By the time we arrived, the movie _______.", options: ["started", "had started", "has started", "starts"], answer: 1},
+            {q: "This book is _______ than the one I read.", options: ["more interesting", "most interesting", "interestinger", "as interesting"], answer: 0},
+            {q: "The man _______ lives next door is a teacher.", options: ["who he", "which", "who", "that living"], answer: 2},
+            {q: "I have been studying English _______ three years.", options: ["since", "for", "during", "ago"], answer: 1},
+            {q: "You _______ wear a seatbelt while driving.", options: ["might", "must", "could", "can"], answer: 1},
+            {q: "You are coming to the party, _______?", options: ["are you", "aren't you", "don't you", "do you"], answer: 1},
+            {q: "She _______ plays tennis.", options: ["plays always", "always plays", "Always she plays", "plays tennis always"], answer: 1},
+            {q: "It was _______ movie I have ever seen.", options: ["the most boring", "more boring", "very boring", "too boring"], answer: 0},
+            {q: "Neither Ahmed nor his brothers _______ there.", options: ["was", "were", "is", "has been"], answer: 1},
+            {q: "What does 'break a leg' mean?", options: ["To get hurt", "To wish good luck", "To fail", "To stop trying"], answer: 1},
+            {q: "She apologized _______ being late.", options: ["for", "of", "about", "to"], answer: 0},
+            {q: "I _______ reading this book.", options: ["have read", "am reading", "have been reading", "read"], answer: 2},
+            {q: "I _______ my homework when the phone rang.", options: ["did", "was doing", "have done", "had done"], answer: 1},
+            {q: "My brother, _______ lives in Paris, is visiting.", options: ["who", "which", "that", "whose"], answer: 0},
+            {q: "A _______ of bees.", options: ["pack", "swarm", "herd", "flock"], answer: 1},
+            {q: "Despite _______ hard, she failed.", options: ["study", "studying", "studied", "to study"], answer: 1},
+            {q: "Meaning of 'give up'?", options: ["Continue", "Stop trying", "Start", "Give away"], answer: 1},
+            {q: "The weather is _______ today than yesterday.", options: ["gooder", "better", "best", "more good"], answer: 1},
+            {q: "I had my hair _______.", options: ["cut", "cutting", "to cut", "cuts"], answer: 0},
+            {q: "Everyone must bring _______ own pen.", options: ["his or her", "their", "its", "the"], answer: 0},
+            {q: "What does 'conspicuous' mean?", options: ["Hidden", "Easily seen", "Small", "Quiet"], answer: 1},
+            {q: "I wish I _______ speak French.", options: ["can", "could", "will", "would"], answer: 1},
+            {q: "She suggested _______ out.", options: ["to go", "going", "us to go", "that we going"], answer: 1},
+            {q: "He is _______ tired to continue.", options: ["so", "too", "very", "enough"], answer: 1}
+        ];
+
+        let currentQ = 0;
+        let score = 0;
+
+        function loadQuestion() {
+            const q = englishQuizQuestions[currentQ];
+            document.getElementById('q-num').innerText = currentQ + 1;
+            document.getElementById('q-text').innerText = q.q;
+            const optionsDiv = document.getElementById('q-options');
+            optionsDiv.innerHTML = '';
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(idx);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(idx) {
+            if(idx === englishQuizQuestions[currentQ].answer) score++;
+            currentQ++;
+            if(currentQ < englishQuizQuestions.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quiz-box').classList.add('hidden');
+            const resDiv = document.getElementById('quiz-result');
+            resDiv.classList.remove('hidden');
+            let level = "A1 (Beginner)";
+            if(score > 10) level = "A2 (Elementary)";
+            if(score > 18) level = "B1/B2 (Intermediate)";
+            if(score > 25) level = "C1/C2 (Advanced)";
+            document.getElementById('score-text').innerHTML = `Your Score: ${score}/30 <br> Recommended Level: ${level}`;
+        }
+
+        loadQuestion();
+
+        /* --- MODAL SYSTEM --- */
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalBody = document.getElementById('modalBody');
+
+        function openCourseModal(type) {
+            modalOverlay.classList.add('active');
+            let content = '';
+
+            if(type === 'beginner') {
+                content = `
+                    <h2 style="color:var(--primary)">Beginner Resources (A1/A2)</h2><br>
+                    <div class="story-item">
+                        <a href="https://www.youtube.com/@EnglishWithEmma" target="_blank"><h4>English With Emma</h4></a>
+                        <p>Free resources from the British Council covering speaking, reading, writing, and listening.</p>
+                    </div>
+                    <div class="story-item">
+                        <a href="https://www.youtube.com/@EnglishwithLucy" target="_blank"><h4>English with Lucy</h4></a>
+                        <p>Learn British English with Lucy's engaging lessons.</p>
+                    </div>
+                    <div class="story-item">
+                        <a href="https://www.youtube.com/@LearnEnglishWithTVSeries" target="_blank"><h4>Learn English With TV Series</h4></a>
+                        <p>Interactive exercises to test and develop your language skills through media.</p>
+                    </div>
+                `;
+            } else if(type === 'intermediate') {
+                content = `
+                    <h2 style="color:var(--primary)">Intermediate Resources (B1/B2)</h2><br>
+                    <div class="story-item">
+                        <a href="https://www.youtube.com/@EnglishWithVanessa" target="_blank"><h4>English With Vanessa</h4></a>
+                        <p>Practical conversation skills for intermediate learners.</p>
+                    </div>
+                    <div class="story-item">
+                        <a href="https://www.youtube.com/@mmmEnglish" target="_blank"><h4>mmmEnglish</h4></a>
+                        <p>Confidence-building lessons for B1/B2 students.</p>
+                    </div>
+                    <div class="story-item">
+                        <a href="https://www.youtube.com/@bbclearningenglish" target="_blank"><h4>BBC Learning English</h4></a>
+                        <p>Video and audio lessons to improve pronunciation, vocabulary, and grammar.</p>
+                    </div>
+                    <div class="story-item">
+                        <a href="https://learnenglish.britishcouncil.org/skills/reading/b1-reading" target="_blank"><h4>British Council Reading</h4></a>
+                        <p>Videos and texts to reach advanced conversation levels (B1-B2).</p>
+                    </div>
+                `;
+            } else if(type === 'advanced') {
+                content = `
+                    <h2 style="color:var(--primary)">Advanced Resources (C1/C2)</h2><br>
+                    <div class="story-item">
+                        <a href="https://www.youtube.com/@InteractiveEnglish" target="_blank"><h4>Interactive English</h4></a>
+                        <p>Refine high-level language skills and fluency.</p>
+                    </div>
+                    <div class="story-item">
+                        <a href="https://www.youtube.com/@TheEconomist" target="_blank"><h4>The Economist</h4></a>
+                        <p>Complex vocabulary and formal structures through world news.</p>
+                    </div>
+                    <div class="story-item">
+                        <a href="https://www.youtube.com/@TED" target="_blank"><h4>TED Talks</h4></a>
+                        <p>Advanced videos from multi-major topics to challenge your comprehension.</p>
+                    </div>
+                `;
+            } else if(type === 'stories') {
+                const stories = [
+                    { t: "The Magic Pen", e: "Once, a poor boy named Leo found a golden pen in the forest. When he drew a loaf of bread, it became real! He used the pen to feed his family and help the poor.", a: "ذات مرة، وجد صبي فقير يُدعى ليو قلماً ذهبياً في الغابة. عندما كان يرسم رغيف خبز، كان يتحول إلى حقيقة!" },
+                    { t: "The Brave Little Seed", e: "A tiny seed felt afraid to push through the hard, dark soil. 'What if the sun is too hot?' it worried. But one day, it decided to try.", a: "شعرت بذرة صغيرة بالخوف من اختراق التربة الصلبة والمظلمة. كانت تقلق: 'ماذا لو كانت الشمس حارة جداً؟'" },
+                    { t: "The Library of Dreams", e: "Sarah lived in a town without books. She started a 'Book Exchange' in her front yard. Soon, neighbors shared stories, adventure novels, and poetry.", a: "عاشت سارة في بلدة لا توجد بها كتب. بدأت 'تبادل كتب' في فناء منزلها الأمامي." },
+                    { t: "The Cat Who Loved Clouds", e: "Whiskers was a cat who didn't hunt mice; he watched the clouds. He spent all day on the roof, imagining shapes were giant fish.", a: "كان 'ويسكرز' قطاً لا يصطاد الفئران، بل يراقب الغيوم. كان يقضي يومه كله على السطح." },
+                    { t: "The Unexpected Rain", e: "It was a very dry summer, and the farmers were sad. A young girl named Maya decided to dance in the square, hoping for rain.", a: "كان صيفاً جافاً جداً، وكان المزارعون حزينين. قررت فتاة صغيرة تُدعى مايا أن ترقص في الساحة." }
+                ];
+                content = `<h2>English Stories</h2><p>Click links below for reading practice:</p><br>`;
+                stories.forEach(s => {
+                    content += `<div class="story-item">
+                        <a href="#" target="_blank"><h4>${s.t}</h4></a>
+                        <p>${s.e}</p>
+                        <p class="arabic-text">${s.a}</p>
+                    </div>`;
+                });
+            } else if(type === 'podcasts') {
+                const pods = [
+                    { n: "The English We Speak", l: "https://www.bbc.co.uk/learningenglish/english/features/the-english-we-speak" },
+                    { n: "6 Minute English", l: "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english" },
+                    { n: "TED Talks Daily", l: "https://www.ted.com/podcasts/ted-talks-daily" },
+                    { n: "The Daily", l: "https://www.nytimes.com/column/the-daily" },
+                    { n: "Culips English Podcast", l: "https://culips.com/" }
+                ];
+                content = `<h2>English Podcasts</h2><p>Unlock your potential with our handpicked podcasts!</p><br>`;
+                pods.forEach(p => {
+                    content += `<div class="podcast-item">
+                        <a href="${p.l}" target="_blank"><h4><i class="fas fa-headphones"></i> ${p.n}</h4></a>
+                        <p>Listen and improve your comprehension on the go.</p>
+                    </div>`;
+                });
+            }
+            
+            modalBody.innerHTML = content;
+        }
+
+        function closeModal() {
+            modalOverlay.classList.remove('active');
+        }
+
+        /* --- COMMUNITY SYSTEM --- */
+        let resources = JSON.parse(localStorage.getItem('resources')) || [
+            { title: "Cambridge Dictionary", link: "https://dictionary.cambridge.org/", desc: "The world's most popular dictionary for learners." }
+        ];
+
+        function renderResources() {
+            const list = document.getElementById('resourceList');
+            list.innerHTML = '';
+            resources.forEach((r, idx) => {
+                const div = document.createElement('div');
+                div.className = 'resource-item';
+                div.innerHTML = `
+                    <h3>${r.title}</h3>
+                    <a href="${r.link}" target="_blank" style="color:var(--secondary)">Visit Link</a>
+                    <p style="margin-top:10px">${r.desc}</p>
+                    <div style="margin-top:15px; font-size: 0.8rem;">
+                        <span style="cursor:pointer; color:var(--primary)" onclick="addComment(${idx})">💬 Comment</span>
+                    </div>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        function addResource() {
+            const title = document.getElementById('res-title').value;
+            const link = document.getElementById('res-link').value;
+            const desc = document.getElementById('res-desc').value;
+
+            if(title && link) {
+                resources.unshift({ title, link, desc });
+                localStorage.setItem('resources', JSON.stringify(resources));
+                renderResources();
+                document.getElementById('res-title').value = '';
+                document.getElementById('res-link').value = '';
+                document.getElementById('res-desc').value = '';
+            }
+        }
+
+        function addComment(idx) {
+            const comment = prompt("Enter your comment:");
+            if(comment) alert("Comment posted to " + resources[idx].title);
+        }
+
+        renderResources();
+
+        /* --- CONTACT FORM --- */
+        function handleContact(e) {
+            e.preventDefault();
+            alert("Thank you for your message! Our team will contact you soon at " + e.target[1].value);
+            e.target.reset();
+        }
+
+        /* --- INTERSECTION OBSERVER FOR CARDS --- */
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.course-card').forEach(card => observer.observe(card));
+    </script>
+</body>
+</html>
